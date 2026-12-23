@@ -75,6 +75,67 @@ Log out of the desktop session and log back in to refresh session-wide group cre
 - Administrative privileges should not be expanded unnecessarily.
 - Diagnostic evidence should be collected before modifying system configuration.
 
+## Permanent Resolution
+
+A fresh login session successfully loaded the updated supplementary group membership.
+
+Verification using `id` confirmed that the user's primary group remained unchanged while `libvirt` was present as a supplementary group.
+
+The following command successfully connected to the system hypervisor without sudo or newgrp:
+
+```bash
+virsh -c qemu:///system list --all
+```
+
 ## Status
 
-Shell-level resolution verified. Session-wide resolution pending.
+Resolved — December 23, 2026.
+
+Both temporary and session-wide resolutions have been verified. No configuration changes or additional privilege assignments were necessary.
+
+## Service Level Agreement (SLA)
+
+This incident was retrospectively evaluated against the simulated homelab service level agreement.
+
+| Metric | Classification |
+|---|---|
+| Incident Priority | P3 — Medium |
+| Impact | Low |
+| Urgency | Medium |
+| Affected Users | 1 |
+| Production Services Affected | 0 |
+| Response Time Target | 2 hours |
+| Resolution Time Target | 24 hours |
+| Service Restoration | Verified |
+| Permanent Resolution | December 23, 2026 |
+| SLA Compliance | Undetermined — precise timestamps unavailable |
+
+### Priority Justification
+
+The incident prevented the administrator from accessing the system hypervisor through an unprivileged session. However, no production services were interrupted, no data loss was observed, and a temporary workaround was available.
+
+### Service Restoration
+
+Administrative access was restored using `newgrp libvirt` without modifying system configuration or assigning additional privileges.
+
+### Permanent Resolution
+
+A fresh login session successfully inherited the correct supplementary group membership.
+
+### SLA Assessment
+
+The incident was successfully resolved. However, precise response and resolution durations were not recorded, preventing definitive SLA compliance verification.
+
+### Process Improvement
+
+Future incidents will record the following timestamps:
+
+- Incident reported
+- Initial response
+- Investigation started
+- Root cause identified
+- Service restored
+- Permanent resolution verified
+- Incident closed
+
+These timestamps will enable accurate measurement of response times, restoration times and SLA compliance.
