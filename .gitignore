@@ -1,0 +1,23 @@
+# Virtual machine images
+*.iso
+*.qcow2
+*.vdi
+*.vmdk
+
+# Secrets and credentials
+.env
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+
+# Python
+__pycache__/
+.venv/
